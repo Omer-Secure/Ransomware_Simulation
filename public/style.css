@@ -1,0 +1,430 @@
+/* Global Variables */
+:root {
+    --bg-color: #f3f3f3;
+    --taskbar-bg: rgba(243, 249, 255, 0.85);
+    --window-border: rgba(0, 0, 0, 0.1);
+    --text-color: #ffffff;
+    --ransom-red: #8b0000;
+    --ransom-dark: #1a1a1a;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI Variable', 'Segoe UI', sans-serif;
+    background: url('https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+    background-size: cover;
+    height: 100vh;
+    user-select: none;
+    cursor: default;
+    transition: background 0.5s;
+}
+
+/* INFECTED STATE BODY */
+body.infected {
+    background: #000000 !important;
+    /* Black screen background */
+}
+
+/* Desktop Grid */
+.desktop {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    height: calc(100vh - 48px);
+    padding: 10px 5px;
+    gap: 4px;
+}
+
+.icon {
+    width: 76px;
+    height: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 5px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    transition: all 0.1s;
+    margin-bottom: 5px;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.icon:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.icon-img {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.icon-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    transition: filter 0.5s;
+}
+
+.icon-label {
+    font-size: 11px;
+    text-align: center;
+    line-height: 1.3;
+    max-height: 38px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+/* Locked Files Style */
+.locked-file .icon-img img {
+    filter: grayscale(100%) contrast(1.2);
+}
+
+.locked-file .icon-img {
+    position: relative;
+}
+
+.locked-file .icon-img::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    background: url('https://img.icons8.com/color/48/lock--v1.png') no-repeat center center;
+    background-size: contain;
+}
+
+/* Taskbar */
+.taskbar {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 48px;
+    background: rgba(243, 243, 243, 0.6);
+    backdrop-filter: blur(20px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    z-index: 1000;
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    transition: transform 0.5s;
+}
+
+.taskbar.hidden {
+    transform: translateY(100%);
+    /* Hide taskbar on infection */
+}
+
+/* Taskbar elements... */
+.taskbar-icons {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px;
+}
+
+.taskbar-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.2s;
+}
+
+.taskbar-icon:hover {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.taskbar-icon img {
+    width: 24px;
+    height: 24px;
+}
+
+.system-tray {
+    position: absolute;
+    right: 0;
+    height: 100%;
+    display: flex;
+    alignItems: center;
+    padding-right: 15px;
+    gap: 15px;
+    font-size: 12px;
+    color: #333;
+}
+
+/* RANSOMWARE GUI (WannaCry Style) */
+.ransom-gui {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    width: 800px;
+    height: 550px;
+    background-color: #bf0f0f;
+    /* Dark Red */
+    border: 4px solid white;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+    display: none;
+    /* Hidden */
+    flex-direction: column;
+    z-index: 9999;
+    font-family: 'Arial', sans-serif;
+    color: white;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+.ransom-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.ransom-body {
+    display: flex;
+    flex: 1;
+    padding: 20px;
+    gap: 20px;
+}
+
+.left-panel {
+    width: 25%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.left-panel img {
+    width: 100%;
+    border: 2px solid white;
+}
+
+.nav-links div {
+    padding: 5px;
+    border: 1px solid white;
+    margin-bottom: 5px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.nav-links div:hover {
+    background: white;
+    color: darkred;
+}
+
+.center-panel {
+    flex: 1;
+    background: white;
+    color: black;
+    padding: 15px;
+    overflow-y: auto;
+    font-size: 13px;
+    border: 2px solid #555;
+    position: relative;
+}
+
+.center-panel h2 {
+    margin-top: 0;
+    text-align: center;
+    color: darkred;
+    text-decoration: underline;
+}
+
+.right-panel {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.countdown-box {
+    background: #ffcc00;
+    color: black;
+    padding: 10px;
+    text-align: center;
+    border: 2px solid white;
+}
+
+.countdown-box h4 {
+    margin: 0;
+    font-size: 12px;
+}
+
+.timer {
+    font-size: 24px;
+    font-weight: bold;
+    font-family: monospace;
+    margin-top: 5px;
+}
+
+.payment-box {
+    margin-top: auto;
+    text-align: center;
+}
+
+.btc-address {
+    background: white;
+    color: black;
+    padding: 5px;
+    font-size: 10px;
+    word-break: break-all;
+    border: 1px solid black;
+    margin: 5px 0;
+}
+
+.btn-pay {
+    background: linear-gradient(#4a90e2, #0056b3);
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+}
+
+.btn-pay:hover {
+    opacity: 0.9;
+}
+
+/* Glitch Effect Keyframes */
+@keyframes glitch {
+    0% {
+        transform: translate(0)
+    }
+
+    20% {
+        transform: translate(-2px, 2px)
+    }
+
+    40% {
+        transform: translate(-2px, -2px)
+    }
+
+    60% {
+        transform: translate(2px, 2px)
+    }
+
+    80% {
+        transform: translate(2px, -2px)
+    }
+
+    100% {
+        transform: translate(0)
+    }
+}
+
+.glitch {
+    animation: glitch 0.2s linear infinite;
+}
+
+/* Realism Features Additions */
+.d-none { display: none !important; }
+
+.boot-screen {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: black;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    transition: opacity 0.5s;
+    color: white;
+}
+
+.spinner {
+    margin-top: 40px;
+    width: 40px; height: 40px;
+    border: 4px solid rgba(255,255,255,0.3);
+    border-top-color: #0078d7;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+.uac-prompt {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 450px;
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    box-shadow: 0 0 0 100vw rgba(0,0,0,0.6);
+    z-index: 10000;
+    font-family: 'Segoe UI', sans-serif;
+    color: #333;
+}
+.uac-header {
+    background: #0078d7;
+    color: white;
+    padding: 10px;
+    font-weight: bold;
+}
+.uac-body {
+    padding: 20px;
+}
+.uac-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+.uac-buttons button {
+    padding: 6px 20px;
+    cursor: pointer;
+}
+
+.app-window {
+    position: absolute;
+    top: 15%; left: 30%;
+    width: 450px;
+    background: white;
+    border: 1px solid #999;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 9000;
+    color: black;
+    display: flex;
+    flex-direction: column;
+}
+.window-header {
+    background: #fff;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #ccc;
+    font-weight: bold;
+    user-select: none;
+}
+.window-body {
+    padding: 15px;
+    min-height: 150px;
+    background: #fafafa;
+}
+.close-btn { 
+    cursor: pointer; 
+    font-weight: bold;
+}
+.close-btn:hover { 
+    color: red; 
+}

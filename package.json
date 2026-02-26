@@ -1,0 +1,12 @@
+{
+  "name": "ransomware-simulation-lab",
+  "version": "1.0.0",
+  "description": "Educational Ransomware Simulation Web App",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

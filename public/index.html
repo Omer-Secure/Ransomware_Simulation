@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Windows 11 Simulation</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="desktop" id="desktop">
+      <!-- Icons -->
+      <div class="icon" onclick="selectIcon(this)">
+        <div class="icon-img">
+          <img
+            src="https://img.icons8.com/color/96/full-trash.png"
+            alt="Recycle Bin"
+          />
+        </div>
+        <div class="icon-label">Recycle Bin</div>
+      </div>
+      <div class="icon" onclick="selectIcon(this)">
+        <div class="icon-img">
+          <img
+            src="https://img.icons8.com/color/96/monitor.png"
+            alt="This PC"
+          />
+        </div>
+        <div class="icon-label">This PC</div>
+      </div>
+      <div
+        class="icon file"
+        onclick="selectIcon(this)"
+        ondblclick="openFile(this)"
+      >
+        <div class="icon-img">
+          <img
+            src="https://img.icons8.com/color/96/folder-invoices--v1.png"
+            alt="Folder"
+          />
+        </div>
+        <div class="icon-label">Confidential Docs</div>
+      </div>
+      <div class="icon file" onclick="selectIcon(this)">
+        <div class="icon-img">
+          <img src="https://img.icons8.com/color/96/txt.png" alt="Text File" />
+        </div>
+        <div class="icon-label">passwords.txt</div>
+      </div>
+      <div class="icon file" onclick="selectIcon(this)">
+        <div class="icon-img">
+          <img
+            src="https://img.icons8.com/color/96/image-file.png"
+            alt="Image"
+          />
+        </div>
+        <div class="icon-label">Family_Trip.jpg</div>
+      </div>
+
+      <!-- MALWARE -->
+      <div
+        class="icon malware-file"
+        ondblclick="showUAC()"
+        onclick="selectIcon(this)"
+      >
+        <div class="icon-img">
+          <img
+            src="https://img.icons8.com/color/96/minecraft-logo.png"
+            alt="Minecraft"
+          />
+        </div>
+        <div class="icon-label">Minecraft_Installer.exe</div>
+      </div>
+    </div>
+
+    <!-- RANSOMWARE GUI -->
+    <div class="ransom-gui" id="ransomGui">
+      <div class="ransom-header">
+        <span>Wana Decrypt0r 2.0</span>
+        <div>
+          <span
+            style="cursor: pointer; margin-right: 15px"
+            onclick="minimizeRansom()"
+            >_</span
+          >
+          <span style="cursor: pointer" onclick="closeRansom()">X</span>
+        </div>
+      </div>
+      <div class="ransom-body">
+        <div class="left-panel">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Lock-red.svg/1024px-Lock-red.svg.png"
+            alt="Lock"
+          />
+          <div class="nav-links">
+            <div>What Happened?</div>
+            <div>Decrypt Files</div>
+            <div>Contact Us</div>
+          </div>
+        </div>
+        <div class="center-panel">
+          <h2>Ooops, your files have been encrypted!</h2>
+          <p>
+            <b>What Happened to My Computer?</b><br />
+            Your important files are encrypted. Many of your documents, photos,
+            videos, databases and other files are no longer accessible because
+            they have been encrypted. Maybe you are busy looking for a way to
+            recover your files, but do not waste your time. Nobody can recover
+            your files without our decryption service.
+          </p>
+
+          <p>
+            <b>Can I Recover My Files?</b><br />
+            Sure. We guarantee that you can recover all your files safely and
+            easily. But you have not so enough time.
+          </p>
+
+          <p>
+            <b>How Do I Pay?</b><br />
+            Payment is accepted in Bitcoin only. For more information, click
+            <a href="#">About Bitcoin</a>. Please send $300 worth of bitcoin to
+            the address specified in this window.
+          </p>
+        </div>
+        <div class="right-panel">
+          <div class="countdown-box">
+            <h4>Payment will be raised on:</h4>
+            <div style="font-size: 11px">12/18/2025 14:00:00</div>
+            <div class="timer" id="timer1">02:23:59:11</div>
+          </div>
+          <div class="countdown-box">
+            <h4>Your files will be lost on:</h4>
+            <div style="font-size: 11px">12/20/2025 14:00:00</div>
+            <div class="timer" id="timer2">04:23:59:11</div>
+          </div>
+          <div class="payment-box">
+            <p style="font-size: 11px; margin: 0">
+              Send Bitcoin to this address:
+            </p>
+            <div class="btc-address">1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2</div>
+            <button class="btn-pay" onclick="checkPayment()">
+              Check Payment
+            </button>
+            <p
+              style="font-size: 10px; margin-top: 5px; color: yellow"
+              id="statusMsg"
+            >
+              Status: Waiting for payment...
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASKBAR -->
+    <div class="taskbar" id="taskbar">
+      <div class="taskbar-icon start-btn" title="Start">
+        <img
+          src="https://img.icons8.com/fluency/96/windows-11.png"
+          alt="Start"
+        />
+      </div>
+      <div class="taskbar-icons">
+        <div class="taskbar-icon">
+          <img
+            src="https://img.icons8.com/fluency/96/search.png"
+            alt="Search"
+          />
+        </div>
+        <div class="taskbar-icon">
+          <img
+            src="https://img.icons8.com/fluency/96/folder-invoices--v1.png"
+            alt="Explorer"
+          />
+        </div>
+        <div class="taskbar-icon">
+          <img
+            src="https://img.icons8.com/color/96/microsoft-edge-new.png"
+            alt="Edge"
+          />
+        </div>
+      </div>
+      <div class="system-tray">
+        <span class="tray-icon">🛡️</span>
+        <div style="text-align: right">
+          <div id="clock-time" style="font-weight: 600">--:--</div>
+          <div id="clock-date" style="font-size: 11px">--/--/--</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOT SCREEN -->
+    <div id="boot-screen" class="boot-screen">
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/e/e6/Windows_11_logo.svg"
+        alt="Windows Logo"
+        width="100"
+      />
+      <div class="spinner"></div>
+    </div>
+
+    <!-- UAC PROMPT -->
+    <div id="uac-prompt" class="uac-prompt d-none">
+      <div class="uac-header">User Account Control</div>
+      <div class="uac-body">
+        <h3>Do you want to allow this app to make changes to your device?</h3>
+        <p><b>Minecraft_Installer.exe</b><br />Verified publisher: Unknown</p>
+        <div class="uac-buttons">
+          <button onclick="acceptUAC()">Yes</button>
+          <button onclick="closeUAC()">No</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FILE VIEWER -->
+    <div id="file-viewer" class="app-window d-none">
+      <div class="window-header">
+        <span id="file-viewer-title">File</span>
+        <span class="close-btn" onclick="closeWindow('file-viewer')">X</span>
+      </div>
+      <div class="window-body" id="file-viewer-content">
+        <!-- content -->
+      </div>
+    </div>
+
+    <!-- AUDIO -->
+    <audio
+      id="error-sound"
+      src="https://upload.wikimedia.org/wikipedia/commons/3/39/Windows_Critical_Stop.wav"
+    ></audio>
+    <audio
+      id="siren-sound"
+      src="https://upload.wikimedia.org/wikipedia/commons/d/d4/Siren_Noise.ogg"
+      loop
+    ></audio>
+
+    <!-- MINIMIZED RANSOMWARE FLOATER -->
+    <div
+      id="minimized-ransom"
+      class="d-none"
+      onclick="maximizeRansom()"
+      style="
+        position: absolute;
+        bottom: 60px;
+        right: 20px;
+        background: red;
+        color: white;
+        padding: 10px;
+        cursor: pointer;
+        border: 2px solid white;
+        z-index: 9999;
+        font-weight: bold;
+        font-family: sans-serif;
+      "
+    >
+      ⚠️ Show Decryptor
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
